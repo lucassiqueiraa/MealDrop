@@ -1,0 +1,6 @@
+@MealDrop.API_HostAddress = http://localhost:5016
+
+GET {{MealDrop.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
