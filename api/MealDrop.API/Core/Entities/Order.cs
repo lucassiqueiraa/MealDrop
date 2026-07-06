@@ -4,24 +4,28 @@ namespace MealDrop.API.Core.Entities;
 
 public class Order : BaseEntity
 {
-    public Order(decimal totalPrice, List<OrderItem> items, Guid restaurantId)
+    public Order(List<OrderItem> items, Guid restaurantId, Guid customerId, decimal deliveryFee)
     {
-        RestaurantId = restaurantId;
-        TotalPrice = totalPrice;
         Items = items;
-        TotalPrice = items.Sum(i => i.TotalItemPrice);
+        RestaurantId = restaurantId;
+        CustomerId = customerId;
+        DeliveryFee = deliveryFee;
+        TotalItemsPrice = items.Sum(i => i.TotalItemPrice);
         History = []; //TODO: Add a starting History Item
         Messages = [];
         Status = OrderStatusEnum.Requested;
     }
+    
+    public decimal DeliveryFee { get; set; }
     public Guid RestaurantId { get; set; }
     public Guid? DeliveryPersonId { get; set; }
-    public decimal TotalPrice { get; set; }
+    public decimal TotalItemsPrice { get; set; }
     public List<OrderItem> Items { get; set; }
     public List<OrderHistory> History { get; set; }
     public List<OrderMessage> Messages { get; set; }
     public OrderReview? Review { get; set; }
     public OrderStatusEnum Status { get; set; }
+    public Guid CustomerId { get; set; }
 
     public void SetDeliveryPersonId(Guid deliveryPersonId)
     {

@@ -9,6 +9,7 @@ public class Customer : BaseEntity
         BirthDate = birthDate;
         Document = document;
         PhoneNumber = phoneNumber;
+        Addresses = [];
     }
 
     public string FullName { get; set; }
@@ -16,5 +17,5 @@ public class Customer : BaseEntity
     public DateTime BirthDate { get; set; }
     public string Document { get; set; }
     public string PhoneNumber { get; set; }
-    public List<CustomerAddress> Addresses { get; set; } = [];
+    public List<CustomerAddress> Addresses { get; set; }
 }
